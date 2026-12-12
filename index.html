@@ -1,0 +1,191 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Merchants Yard · Brunch cuts</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5f1;color:#222420;font:15px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}a{color:inherit}header,nav,.row,.actions,.picks{display:flex;align-items:center;gap:8px}header{position:sticky;top:0;background:#fffefa;z-index:3;padding:14px 4%;border-bottom:1px solid #dfdfd6;justify-content:space-between;flex-wrap:wrap}strong{font-size:18px;letter-spacing:-.5px}nav a,button{font:inherit;font-weight:550;cursor:pointer;display:inline-block;padding:10px 15px;background:transparent;border:1px solid #d5d6ce;border-radius:8px;text-decoration:none;color:inherit}nav a{border:0;padding:10px 13px;font-variant-numeric:tabular-nums}nav a.done:after{content:" ✓";font-size:11px}nav a.active,button[aria-pressed=true],.primary{background:#194e42;color:white;border-color:#194e42}button:hover,nav a:hover{box-shadow:0 0 0 2px #8dac9e}main{max-width:1080px;width:94%;margin:clamp(15px,3vh,36px) auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(270px,1fr);gap:20px;align-items:start}video{display:block;width:100%;aspect-ratio:9/16;max-height:72vh;background:#171715;object-fit:contain;border-radius:12px}figure{margin:0}figcaption{margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;font-weight:650}figcaption a{font-size:13px;font-weight:450}aside{padding:28px 0 0 8px}h1{font-size:28px;line-height:1.15;letter-spacing:-.9px;margin:6px 0 22px}small,#status{color:#58635c;font-size:13px}.picks{display:grid;grid-template-columns:1fr 1fr;margin:10px 0 18px}textarea{font:inherit;width:100%;resize:vertical;min-height:108px;padding:12px;border:1px solid #c8cac2;border-radius:9px;display:block;margin:9px 0;background:#fffefa}label,b{font-weight:600}.actions{margin-top:20px;justify-content:space-between}.row{margin-top:12px;justify-content:center}.row button{font-size:13px;padding:8px 12px}.details{font-size:13px;line-height:1.45;color:#64665f;margin:20px 0}button:disabled{opacity:.4;cursor:default}#count{font-size:13px;font-weight:600}#status{min-height:18px}nav{overflow:auto}button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid #ac6e31;outline-offset:2px}
+@media(max-width:850px){header{padding:10px 3%;gap:6px}nav{order:3;width:100%;justify-content:space-between;gap:1px}nav a{padding:8px;font-size:14px}main{grid-template-columns:1fr 1fr;gap:10px}aside{grid-column:1/-1;padding:9px 0}h1{font-size:23px;margin-bottom:12px}.picks{grid-template-columns:repeat(4,1fr);margin:8px 0 12px}.picks button{padding:10px 4px}figcaption{font-size:13px;flex-direction:column;align-items:flex-start;gap:4px;margin-bottom:7px}figcaption a{font-size:12px}textarea{min-height:65px;font-size:16px}.row button{padding:8px}video{max-height:51vh}}
+[hidden]{display:none!important}#gate{text-align:center;margin:12vh 5%}details{margin:12px 0}summary{cursor:pointer;font-weight:550}#status{margin-top:8px}#loading{font-size:14px;color:#194e42}aside .row{justify-content:flex-start;flex-wrap:wrap}aside .row button{font-size:15px;padding:10px 12px}a:not([href]){color:#58635c;text-decoration:none}#note{min-height:80px}#prev,#next{font-size:14px}.actions{margin-top:7px}.details{margin:12px 0}@media(max-width:850px){aside .row button{min-height:44px}nav a.done:after{content:"";display:block;border-bottom:2px solid currentColor}} </style>
+<header><strong>Merchants Yard</strong><nav aria-label="Reel number"></nav><span id="count"></span></header>
+<p id="gate">Opening review…</p><main hidden>
+<figure><figcaption>A · Gemini 4 Neon High <a target="_blank" rel="noopener">Open A ↗</a></figcaption><video playsinline controls preload="auto"></video><div class="row"><button id="sync">Play together</button></div></figure>
+<figure><figcaption>B · GPT-6.3 Astra <a target="_blank" rel="noopener">Open B ↗</a></figcaption><video playsinline controls preload="auto"></video><div class="row"><button id="sound">Sound · A</button></div></figure>
+<aside><div role="status" id="loading"></div><small id="number"></small><h1></h1><b>Which cut works best?</b>
+<div class="picks"><button>A</button><button>B</button><button>Both</button><button>Neither</button></div>
+<label for="note">Notes</label><textarea maxlength="4000" id="note" placeholder="What would you keep or change?"></textarea><details><summary>Overall notes</summary><textarea id="all" maxlength="4000" placeholder="Feedback for the whole set" aria-label="Overall notes"></textarea></details><div class="row"><button id="send" class="primary">Save online</button><button id="copy">Copy feedback</button></div><div id="status" role="status"></div>
+<div class="actions"><button id="prev">Previous</button><button id="next">Next reel →</button></div>
+<p class="details">Use either player to watch it solo. When playing together, tap Sound to switch sides. Drafts save in this browser. Save online to see your notes on another device.</p>
+</aside></main>
+<script>
+const pairs={"04": ["DJ to singalong", "merchants-yard-bottomless-brunch-reel-04-performance-singalong.mp4", "Astra/Astra-04.mp4"], "05": ["Mini day out", "merchants-yard-bottomless-brunch-reel-05-mini-day-out.mp4", "Astra/Astra-05.mp4"], "06": ["Into the Tipi", "merchants-yard-bottomless-brunch-reel-06-tipi-walkin-classic.mp4", "Astra/Astra-06.mp4"], "07": ["Courtyard brunch", "merchants-yard-bottomless-brunch-reel-07-blue-hour-feast-singalong.mp4", "Astra/Astra-07.mp4"], "08": ["Through the aisle", "merchants-yard-bottomless-brunch-reel-08-aisle-walk-to-chorus.mp4", "Astra/Astra-08.mp4"], "09": ["Under the mirror ball", "merchants-yard-bottomless-brunch-reel-09-mirrorball-tease-walkin.mp4", "Astra/Astra-09.mp4"], "10": ["Courtyard to chorus", "merchants-yard-bottomless-brunch-reel-10-courtyard-to-chorus-rush.mp4", "Astra/Astra-10.mp4"]},ids=Object.keys(pairs).sort()
+const get=s=>document.querySelector(s),videos=[...document.querySelectorAll('video')],buttons=[...document.querySelectorAll('.picks button')]
+const note=get('#note'),statusLine=get('#status')
+let id,answers={},linked=false,side=0,queue=Promise.resolve(),version=0
+get('nav').innerHTML=ids.map(k=>'<a href="#'+k+'">'+k+'</a>').join('')
+function paint(){
+ buttons.forEach(btn=>btn.setAttribute('aria-pressed',answers[id]?.pick===btn.textContent))
+ get('#count').textContent=ids.filter(k=>answers[k]?.pick).length+' of 7 picked'
+ document.querySelectorAll('nav a').forEach(a=>{a.className=[a.textContent===id?'active':'',answers[a.textContent]?.pick?'done':''].join(' ')})
+}
+
+const params=new URLSearchParams(location.hash.slice(1))
+const access=params.get('k')||'',prefix='myd04-10:v1:'+access.slice(-10)
+const encoder=new TextEncoder(), decoder=new TextDecoder()
+const b64=a=>btoa(Array.from(new Uint8Array(a),c=>String.fromCharCode(c)).join(''))
+const bytes=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))
+let key,store,controller,urls=[],dirty={}
+const opts=(iv,name)=>({name:'AES-GCM',iv,additionalData:encoder.encode(name)})
+async function decrypt(data,name){
+ const b=new Uint8Array(data)
+ return crypto.subtle.decrypt(opts(b.slice(0,12),name),key,b.slice(12))
+}
+async function file(name,signal,update){
+ const r=await fetch(name,{signal})
+ if(!r.ok)throw Error()
+ const total=Number(r.headers.get('Content-Length'))
+ if(!update||!r.body||!total)return decrypt(await r.arrayBuffer(),name)
+ const reader=r.body.getReader(),data=new Uint8Array(total)
+ let n=0
+ while(true){
+  const {done,value}=await reader.read()
+  if(done)break
+  data.set(value,n);n+=value.length;update(Math.floor(100*n/total))
+ }
+ return decrypt(data,name)
+}
+async function encode(data,name){
+ const iv=crypto.getRandomValues(new Uint8Array(12))
+ return b64(iv)+b64(await crypto.subtle.encrypt(opts(iv,name),key,encoder.encode(JSON.stringify(data))))
+}
+async function remote(){
+ const r=await fetch(store+'?t='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(12000)})
+ if(!r.ok)throw Error()
+ const a=await r.json()
+ if(a.v!==1||!a.records)throw Error()
+ return a
+}
+async function importRecords(payload){
+ for(const [k,v] of Object.entries(payload.records)){
+  if(![...ids,'all'].includes(k)||dirty[k])continue
+  const row=JSON.parse(decoder.decode(await decrypt(bytes(v),k)))
+  if(!dirty[k])answers[k]=row
+ }
+ note.value=answers[id]?.note||''
+ get('#all').value=answers.all?.note||''
+ paint()
+}
+function persist(){
+ try{localStorage.setItem(prefix,JSON.stringify({answers,dirty}));return true}catch{return false}
+}
+function save(pick,k=id){
+ const data={pick,note:k==='all'?get('#all').value:note.value}
+ answers[k]=data
+ dirty[k]=crypto.randomUUID()
+ paint()
+ statusLine.textContent=persist()?'Draft saved here. Tap Save online to sync.':'Tap Save online before leaving.'
+}
+get('#all').oninput=()=>save('','all')
+get('#send').onclick=async()=>{
+ const btn=get('#send')
+ btn.disabled=true
+ statusLine.textContent='Saving…'
+ try{
+  const a=await remote(),pending={...dirty}
+  if(Object.keys(pending).length){
+   for(const k of Object.keys(pending))a.records[k]=await encode(answers[k],k)
+   let r=await fetch(store,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(a),signal:AbortSignal.timeout(15000)})
+   if(!r.ok)throw Error()
+   const saved=await remote()
+   for(const [k,v] of Object.entries(pending)){
+    if(saved.records[k]!==a.records[k])throw Error()
+    if(dirty[k]===v)delete dirty[k]
+   }
+   await importRecords(saved)
+  }else await importRecords(a)
+  persist()
+  statusLine.textContent=Object.keys(dirty).length?'Changes pending. Save again.':'Saved online'
+ }catch{statusLine.textContent='Couldn’t sync. Keep this tab open and try again.'}
+ finally{btn.disabled=false}
+}
+get('#copy').onclick=async()=>{
+ const result=[...ids,'all'].map(k=>[k==='all'?'Overall':k+' · '+pairs[k][0],answers[k]?.pick,answers[k]?.note].filter(Boolean).join(' — ')).join('\n')
+ try{await navigator.clipboard.writeText(result);statusLine.textContent='Feedback copied'}catch{prompt('Copy your feedback',result)}
+}
+function url(n){return '#k='+access+'&reel='+n}
+async function players(n){
+ controller?.abort()
+ controller=new AbortController()
+ const signal=controller.signal
+ videos.forEach(v=>{v.removeAttribute('src');v.load();v.closest('figure').querySelector('a').removeAttribute('href')})
+ urls.forEach(u=>URL.revokeObjectURL(u));urls=[]
+ get('#sync').disabled=true
+ get('#loading').textContent='Loading both cuts…'
+ try{
+  await Promise.all(videos.map(async(v,i)=>{
+   const link=v.closest('figure').querySelector('a')
+   const original='Open '+(i?'B':'A')+' ↗'
+   link.textContent='Loading…'
+   let data=await file(n+(i?'b':'a')+'.bin',signal,pc=>{if(!signal.aborted)link.textContent=pc+'%'})
+   if(signal.aborted)return
+   const u=URL.createObjectURL(new Blob([data],{type:'video/mp4'}))
+   urls.push(u);v.src=u+'#t=0.04'
+   link.textContent=original;link.href=u
+  }))
+  if(!signal.aborted){get('#loading').textContent='';get('#sync').disabled=false}
+ }catch{if(!signal.aborted){controller.abort();get('#loading').innerHTML='<button>Retry loading videos</button>';get('#loading button').onclick=()=>players(n)}}
+}
+buttons.forEach(btn=>btn.onclick=()=>save(answers[id]?.pick===btn.textContent?'':btn.textContent))
+note.oninput=()=>save(answers[id]?.pick||'')
+function audioSide(index){
+ side=index
+ videos.forEach((v,i)=>v.muted=i!==side)
+ get('#sound').textContent='Sound · '+(side?'B':'A')
+}
+function stop(){
+ linked=false
+ videos.forEach(v=>v.pause())
+ get('#sync').textContent='Play together'
+}
+videos.forEach((v,i)=>{
+ v.onplay=()=>{if(!linked){videos[1-i].pause();audioSide(i)}}
+ v.onended=()=>{if(videos.every(other=>other.ended))stop()}
+ v.onpause=()=>{if(linked&&!v.ended&&v.duration-v.currentTime>.12)stop()}
+})
+get('#sync').onclick=()=>{
+ if(linked){stop();return}
+ linked=true
+ get('#sync').textContent='Pause both'
+ audioSide(side)
+ videos.forEach(v=>{v.currentTime=0;v.play().catch(stop)})
+}
+get('#sound').onclick=()=>audioSide(1-side)
+function show(){
+ stop()
+ const n=new URLSearchParams(location.hash.slice(1)).get('reel');id=ids.includes(n)?n:'04'
+ let pos=ids.indexOf(id)
+ get('#number').textContent='BOTTOMLESS BRUNCH  /  '+id
+ get('h1').textContent=pairs[id][0]
+ players(id)
+ audioSide(0)
+ note.value=answers[id]?.note||''
+ if(Object.keys(dirty).length)statusLine.textContent='Draft saved here. Tap Save online to sync.'
+ get('#prev').disabled=!pos
+ get('#next').disabled=pos===ids.length-1
+ get('#prev').onclick=()=>location.hash=url(ids[pos-1])
+ get('#next').onclick=()=>location.hash=url(ids[pos+1])
+ paint()
+ window.scrollTo(0,0)
+}
+
+async function start(){
+ try{
+  key=await crypto.subtle.importKey('raw',bytes(access),'AES-GCM',false,['encrypt','decrypt'])
+  store=decoder.decode(await file('feedback.bin'))
+ }catch{get('#gate').textContent='Open the full review link from Apple Notes to load these reels.';return}
+ try{const state=JSON.parse(localStorage.getItem(prefix));if(state){answers=state.answers;dirty=state.dirty}}catch{}
+ get('#all').value=answers.all?.note||''
+ if(get('#all').value)get('details').open=true
+ document.querySelectorAll('nav a').forEach(a=>a.href=url(a.textContent))
+ get('#gate').hidden=true;get('main').hidden=false
+ show();window.onhashchange=show
+ try{await importRecords(await remote());persist()}catch{statusLine.textContent='Couldn’t load online notes. Tap Save online to reconnect.'}
+}
+start()
+</script></html>
