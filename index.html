@@ -1,191 +1,401 @@
-<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Merchants Yard · Brunch cuts</title>
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0b0c0c"><link rel="icon" href="data:,">
+<title>Brunch reels · Merchants Yard</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f6f5f1;color:#222420;font:15px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}a{color:inherit}header,nav,.row,.actions,.picks{display:flex;align-items:center;gap:8px}header{position:sticky;top:0;background:#fffefa;z-index:3;padding:14px 4%;border-bottom:1px solid #dfdfd6;justify-content:space-between;flex-wrap:wrap}strong{font-size:18px;letter-spacing:-.5px}nav a,button{font:inherit;font-weight:550;cursor:pointer;display:inline-block;padding:10px 15px;background:transparent;border:1px solid #d5d6ce;border-radius:8px;text-decoration:none;color:inherit}nav a{border:0;padding:10px 13px;font-variant-numeric:tabular-nums}nav a.done:after{content:" ✓";font-size:11px}nav a.active,button[aria-pressed=true],.primary{background:#194e42;color:white;border-color:#194e42}button:hover,nav a:hover{box-shadow:0 0 0 2px #8dac9e}main{max-width:1080px;width:94%;margin:clamp(15px,3vh,36px) auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(270px,1fr);gap:20px;align-items:start}video{display:block;width:100%;aspect-ratio:9/16;max-height:72vh;background:#171715;object-fit:contain;border-radius:12px}figure{margin:0}figcaption{margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;font-weight:650}figcaption a{font-size:13px;font-weight:450}aside{padding:28px 0 0 8px}h1{font-size:28px;line-height:1.15;letter-spacing:-.9px;margin:6px 0 22px}small,#status{color:#58635c;font-size:13px}.picks{display:grid;grid-template-columns:1fr 1fr;margin:10px 0 18px}textarea{font:inherit;width:100%;resize:vertical;min-height:108px;padding:12px;border:1px solid #c8cac2;border-radius:9px;display:block;margin:9px 0;background:#fffefa}label,b{font-weight:600}.actions{margin-top:20px;justify-content:space-between}.row{margin-top:12px;justify-content:center}.row button{font-size:13px;padding:8px 12px}.details{font-size:13px;line-height:1.45;color:#64665f;margin:20px 0}button:disabled{opacity:.4;cursor:default}#count{font-size:13px;font-weight:600}#status{min-height:18px}nav{overflow:auto}button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid #ac6e31;outline-offset:2px}
-@media(max-width:850px){header{padding:10px 3%;gap:6px}nav{order:3;width:100%;justify-content:space-between;gap:1px}nav a{padding:8px;font-size:14px}main{grid-template-columns:1fr 1fr;gap:10px}aside{grid-column:1/-1;padding:9px 0}h1{font-size:23px;margin-bottom:12px}.picks{grid-template-columns:repeat(4,1fr);margin:8px 0 12px}.picks button{padding:10px 4px}figcaption{font-size:13px;flex-direction:column;align-items:flex-start;gap:4px;margin-bottom:7px}figcaption a{font-size:12px}textarea{min-height:65px;font-size:16px}.row button{padding:8px}video{max-height:51vh}}
-[hidden]{display:none!important}#gate{text-align:center;margin:12vh 5%}details{margin:12px 0}summary{cursor:pointer;font-weight:550}#status{margin-top:8px}#loading{font-size:14px;color:#194e42}aside .row{justify-content:flex-start;flex-wrap:wrap}aside .row button{font-size:15px;padding:10px 12px}a:not([href]){color:#58635c;text-decoration:none}#note{min-height:80px}#prev,#next{font-size:14px}.actions{margin-top:7px}.details{margin:12px 0}@media(max-width:850px){aside .row button{min-height:44px}nav a.done:after{content:"";display:block;border-bottom:2px solid currentColor}} </style>
-<header><strong>Merchants Yard</strong><nav aria-label="Reel number"></nav><span id="count"></span></header>
-<p id="gate">Opening review…</p><main hidden>
-<figure><figcaption>A · Gemini 4 Neon High <a target="_blank" rel="noopener">Open A ↗</a></figcaption><video playsinline controls preload="auto"></video><div class="row"><button id="sync">Play together</button></div></figure>
-<figure><figcaption>B · GPT-6.3 Astra <a target="_blank" rel="noopener">Open B ↗</a></figcaption><video playsinline controls preload="auto"></video><div class="row"><button id="sound">Sound · A</button></div></figure>
-<aside><div role="status" id="loading"></div><small id="number"></small><h1></h1><b>Which cut works best?</b>
-<div class="picks"><button>A</button><button>B</button><button>Both</button><button>Neither</button></div>
-<label for="note">Notes</label><textarea maxlength="4000" id="note" placeholder="What would you keep or change?"></textarea><details><summary>Overall notes</summary><textarea id="all" maxlength="4000" placeholder="Feedback for the whole set" aria-label="Overall notes"></textarea></details><div class="row"><button id="send" class="primary">Save online</button><button id="copy">Copy feedback</button></div><div id="status" role="status"></div>
-<div class="actions"><button id="prev">Previous</button><button id="next">Next reel →</button></div>
-<p class="details">Use either player to watch it solo. When playing together, tap Sound to switch sides. Drafts save in this browser. Save online to see your notes on another device.</p>
-</aside></main>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{color-scheme:dark;--mint:#b7f1ce;--panel:#202121;--dim:#bfc2c1;--top:max(8px,env(safe-area-inset-top));--base:max(10px,env(safe-area-inset-bottom))}
+body{margin:0;background:#080909;color:#fff;font:15px/1.3 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;overflow:hidden}
+button,a,textarea{font:inherit;color:inherit}button,a{touch-action:manipulation;cursor:pointer;border:0;display:flex;align-items:center;justify-content:center;min-height:44px;background:none;gap:6px;font-weight:600;padding:0 10px;text-decoration:none}
+button:active,a:active{opacity:.75}button:focus-visible,a:focus-visible,textarea:focus-visible{outline:2px solid var(--mint);outline-offset:-2px}
+button:disabled{opacity:.58}svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-linejoin:round;stroke-linecap:round;stroke-width:1.8}
+[hidden]{display:none!important}#gate{max-width:330px;margin:32vh auto;padding:20px;text-align:center;color:var(--dim)}
+#app{margin:auto;max-width:540px;height:100vh;height:100dvh;position:relative;background:#101111;isolation:isolate}
+#feed{height:100%;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none;touch-action:pan-y pinch-zoom}
+#feed::-webkit-scrollbar{display:none}
+article{scroll-snap-align:start;scroll-snap-stop:always;height:100%;position:relative;overflow:hidden;background:#0a0a0a}
+video{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
+header,footer{position:absolute;left:0;right:0;pointer-events:none}
+button,nav,header a,input{pointer-events:auto}
+header{top:0;background:linear-gradient(#050606f5,#050606b0 51%,transparent);padding:var(--top) 14px 28px}
+.row,nav{display:flex;align-items:center;justify-content:space-between}
+.brand{font-size:16px;font-weight:700;letter-spacing:-.4px}
+#count,#state,#sheetState{font-size:13px;color:var(--dim);font-weight:500}
+nav{margin:3px -5px 0;gap:2px}
+nav a{position:relative;flex:1;font-size:15px;font-variant-numeric:tabular-nums;padding:0;min-height:42px;color:#eee;text-shadow:0 1px 4px #000}
+nav a[aria-current=true]{color:var(--mint);text-shadow:none}
+nav a[aria-current=true]:after{content:"";position:absolute;bottom:2px;width:24px;height:3px;background:var(--mint);border-radius:4px}
+nav a.done:before{content:"";width:5px;height:5px;background:var(--mint);border-radius:5px;position:absolute;right:5%;top:8px}
+#sound{position:absolute;right:12px;top:calc(var(--top) + 73px);width:44px;border-radius:50%;background:#101111a8}
+#middle{position:absolute;top:46%;left:50%;transform:translate(-50%,-50%);border-radius:24px;background:#161717db;padding:10px 17px;white-space:nowrap;font-size:14px}
+footer{bottom:0;background:linear-gradient(transparent,#06070782 19%,#090a0af5 62%,#090a0a 100%);padding:54px 12px var(--base)}
+h1,h2{margin:0;font-size:20px;line-height:1.18;letter-spacing:-.45px;text-shadow:0 1px 5px #000}
+h1 span{font-size:14px;color:var(--mint);margin-right:8px;font-variant-numeric:tabular-nums}
+.titlebar{margin:0 3px 5px}.titlebar small{font-size:12px;font-variant-numeric:tabular-nums;color:#fff;white-space:nowrap}
+#seek{width:100%;height:20px;display:block;margin:0;appearance:none;background:transparent;cursor:pointer;touch-action:none}
+#seek::-webkit-slider-runnable-track{height:3px;background:linear-gradient(to right,#fff var(--p,0%),#ffffff59 var(--p,0%));border-radius:4px}
+#seek::-webkit-slider-thumb{appearance:none;width:10px;height:10px;background:white;border-radius:50%;margin-top:-3.5px}
+#seek::-moz-range-track{background:#bbb;height:3px}
+.switch,.picks{display:grid;gap:5px}
+.switch{grid-template-columns:1fr 1fr;margin:4px 0 6px}
+.switch button{padding:0 3px;background:#202121db;border:1px solid #ffffff36;border-radius:10px;font-size:14px}
+.switch button[aria-pressed=true]{background:#fff;color:#141515;border-color:white}
+.picks{grid-template-columns:.75fr .75fr 1.15fr 1.3fr 1.6fr}
+.picks button{padding:0 3px;font-size:14px;background:#292b2b;border-radius:10px}
+.picks button[aria-pressed=true],#save{background:var(--mint);color:#11261b}
+#notes svg{width:17px}#notes.filled{color:var(--mint)}
+.savebar{margin:1px 2px -4px;min-height:28px;font-size:13px;color:#ccc}
+#state{min-height:32px;font-size:12px;padding:0 1px}#state.ok,#sheetState.ok{color:var(--mint)}
+dialog{border:0;width:min(540px,100%);max-width:100%;max-height:96dvh;overflow:auto;background:#171919;padding:16px 16px var(--base);margin:auto auto 0;border-radius:22px 22px 0 0;color:white}
+dialog::backdrop{background:#0009}
+dialog .row{gap:8px}dialog h2{font-size:19px}#close{padding:0;width:44px;border-radius:50%;background:#303232}
+#cut{font-size:13px;color:var(--mint);margin-bottom:5px}
+label{display:block;margin:12px 0 6px;font-weight:600}
+textarea{display:block;resize:vertical;background:#282b2b;width:100%;border:1px solid #ffffff21;border-radius:12px;min-height:74px;height:13dvh;padding:11px;font-size:16px}
+textarea::placeholder{color:#aaa}
+dialog button{border-radius:10px}
+#sheetState{min-height:28px;display:flex;align-items:center;margin:5px 0}
+#save{padding:0 18px}#copy{background:#292b2b}
+#conflict{padding:10px 0}#other{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;color:#ddd;max-height:15vh;overflow:auto}
+#conflict button{background:#363737;font-size:14px}
+@media(min-width:600px){#app{max-width:min(540px,63dvh)}dialog{max-width:460px}nav a:hover{color:var(--mint)}}
+@media(max-height:690px){.brand{font-size:14px}nav a{min-height:35px}#sound{top:calc(var(--top) + 60px)}.switch button,.picks button{min-height:40px;font-size:13px}.titlebar{margin-bottom:0}footer{padding-top:30px}h1{font-size:17px}}
+@media(max-width:366px){#notes svg{display:none}.switch button{font-size:12px}.picks button{font-size:13px}footer{padding-inline:8px}}
+@media(orientation:landscape) and (max-height:540px){#app{max-width:100%;display:grid;grid-template-columns:1fr 1fr}header,footer{left:50%;padding-inline:18px}#sound{right:52%;top:12px}#middle{left:25%}#feed{grid-column:1}}
+</style></head>
+<body>
+<div id="gate">Opening brunch reels…</div>
+<main id="app" hidden>
+ <section id="feed" aria-label="Brunch reels"></section>
+ <header><div class="row"><div class="brand">Merchants Yard</div><span id="count"></span></div><nav aria-label="Jump to reel"></nav></header>
+ <button id="sound" aria-label="Turn on sound"></button>
+ <button id="middle" hidden></button>
+ <footer>
+  <div class="row titlebar"><h1><span id="number"></span><b id="name"></b></h1><small id="time"></small></div>
+  <input type="range" id="seek" min="0" max="1000" value="0" aria-label="Scrub through video">
+  <div class="switch" role="group" aria-label="Watch version"><button data-side="a">A · Gemini 4 Neon High</button><button data-side="b">B · GPT-6.3 Astra</button></div>
+  <div class="picks" role="group" aria-label="Your pick"><button data-pick>A</button><button data-pick>B</button><button data-pick>Both</button><button data-pick>Neither</button><button id="notes"><svg viewBox="0 0 24 24"><path d="M20 11v9H4V4h9M10 14l1-4 8-8 3 3-8 8z"/></svg>Notes</button></div>
+  <div class="row savebar"><span id="picked">Your pick</span><button id="state" aria-live="polite"></button></div>
+ </footer>
+</main>
+<dialog id="sheet" aria-labelledby="sheetTitle">
+ <div class="row"><div><div id="cut"></div><h2 id="sheetTitle"></h2></div><button id="close" aria-label="Close notes" autofocus><svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
+ <label for="note" id="noteLabel">Reel notes</label><textarea id="note" maxlength="4000" placeholder="What would you keep or change?"></textarea>
+ <label for="all">Overall notes</label><textarea id="all" maxlength="4000" placeholder="Feedback for the whole set"></textarea>
+ <div id="conflict" hidden><b id="problem"></b><p id="other"></p><div class="row"><button id="useOnline">Use online</button><button id="useHere">Keep my edit</button></div></div>
+ <div id="sheetState" role="status"></div>
+ <div class="row"><button id="copy">Copy feedback</button><button id="save">Save online</button></div>
+</dialog>
 <script>
-const pairs={"04": ["DJ to singalong", "merchants-yard-bottomless-brunch-reel-04-performance-singalong.mp4", "Astra/Astra-04.mp4"], "05": ["Mini day out", "merchants-yard-bottomless-brunch-reel-05-mini-day-out.mp4", "Astra/Astra-05.mp4"], "06": ["Into the Tipi", "merchants-yard-bottomless-brunch-reel-06-tipi-walkin-classic.mp4", "Astra/Astra-06.mp4"], "07": ["Courtyard brunch", "merchants-yard-bottomless-brunch-reel-07-blue-hour-feast-singalong.mp4", "Astra/Astra-07.mp4"], "08": ["Through the aisle", "merchants-yard-bottomless-brunch-reel-08-aisle-walk-to-chorus.mp4", "Astra/Astra-08.mp4"], "09": ["Under the mirror ball", "merchants-yard-bottomless-brunch-reel-09-mirrorball-tease-walkin.mp4", "Astra/Astra-09.mp4"], "10": ["Courtyard to chorus", "merchants-yard-bottomless-brunch-reel-10-courtyard-to-chorus-rush.mp4", "Astra/Astra-10.mp4"]},ids=Object.keys(pairs).sort()
-const get=s=>document.querySelector(s),videos=[...document.querySelectorAll('video')],buttons=[...document.querySelectorAll('.picks button')]
-const note=get('#note'),statusLine=get('#status')
-let id,answers={},linked=false,side=0,queue=Promise.resolve(),version=0
-get('nav').innerHTML=ids.map(k=>'<a href="#'+k+'">'+k+'</a>').join('')
-function paint(){
- buttons.forEach(btn=>btn.setAttribute('aria-pressed',answers[id]?.pick===btn.textContent))
- get('#count').textContent=ids.filter(k=>answers[k]?.pick).length+' of 7 picked'
- document.querySelectorAll('nav a').forEach(a=>{a.className=[a.textContent===id?'active':'',answers[a.textContent]?.pick?'done':''].join(' ')})
-}
-
-const params=new URLSearchParams(location.hash.slice(1))
-const access=params.get('k')||'',prefix='myd04-10:v1:'+access.slice(-10)
-const encoder=new TextEncoder(), decoder=new TextDecoder()
+'use strict';
+const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s))
+const titles={'04':'DJ to singalong','05':'Mini day out','06':'Into the Tipi','07':'Courtyard brunch','08':'Through the aisle','09':'Under the mirror ball','10':'Courtyard to chorus'}
+const ids=Object.keys(titles).sort(),fields=[...ids,'all'],feed=$('#feed'),sheet=$('#sheet'),note=$('#note'),all=$('#all')
+const params=new URLSearchParams(location.hash.slice(1)),access=params.get('k')||'',prefix='myd04-10:v1:'+access.slice(-10)
+const encoder=new TextEncoder(),decoder=new TextDecoder(),bytes=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))
 const b64=a=>btoa(Array.from(new Uint8Array(a),c=>String.fromCharCode(c)).join(''))
-const bytes=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))
-let key,store,controller,urls=[],dirty={}
 const opts=(iv,name)=>({name:'AES-GCM',iv,additionalData:encoder.encode(name)})
-async function decrypt(data,name){
- const b=new Uint8Array(data)
- return crypto.subtle.decrypt(opts(b.slice(0,12),name),key,b.slice(12))
-}
-async function file(name,signal,update){
- const r=await fetch(name,{signal})
- if(!r.ok)throw Error()
- const total=Number(r.headers.get('Content-Length'))
- if(!update||!r.body||!total)return decrypt(await r.arrayBuffer(),name)
- const reader=r.body.getReader(),chunks=[]
- let n=0
- while(true){
-  const {done,value}=await reader.read()
-  if(done)break
-  chunks.push(value);n+=value.length;update(Math.min(99,Math.floor(100*n/total)))
- }
- return decrypt(await new Blob(chunks).arrayBuffer(),name)
-}
-async function encode(data,name){
+let key,store
+async function unlock(b,n){return crypto.subtle.decrypt(opts(b.slice(0,12),n),key,b.slice(12))}
+async function lock(row,n){
  const iv=crypto.getRandomValues(new Uint8Array(12))
- return b64(iv)+b64(await crypto.subtle.encrypt(opts(iv,name),key,encoder.encode(JSON.stringify(data))))
+ return b64(iv)+b64(await crypto.subtle.encrypt(opts(iv,n),key,encoder.encode(JSON.stringify(row))))
 }
-async function remote(){
+const getID=()=>{let n=new URLSearchParams(location.hash.slice(1)).get('reel');return ids.includes(n)?n:'05'}
+let id=getID(),side='a',sound=false,paused=false,active,vids=[],generation=0
+const url=n=>'#k='+access+'&reel='+n
+const cacheName='myd-brunch-04-10-swipes-1',assets=new Map(),inflight=new Map()
+let warmTimer,warmRunning=false
+async function encrypted(path){
+ const cache=await caches.open(cacheName).catch(()=>null)
+ const cached=cache&&await cache.match(path)
+ if(cached){
+  try{return await unlock(new Uint8Array(await cached.arrayBuffer()),path)}catch{await cache.delete(path)}
+ }
+ const r=await fetch(path,{signal:AbortSignal.timeout(45000)})
+ if(!r.ok)throw Error()
+ const b=new Uint8Array(await r.arrayBuffer()),plain=await unlock(b,path)
+ if(cache)cache.put(path,new Response(b)).catch(()=>{})
+ return plain
+}
+function load(code){
+ if(assets.has(code))return Promise.resolve(assets.get(code))
+ if(inflight.has(code))return inflight.get(code)
+ const p=encrypted('swipe/'+code+'.bin').then(buffer=>{
+  const u=URL.createObjectURL(new Blob([buffer],{type:'video/mp4'}))
+  assets.set(code,u);return u
+ }).finally(()=>inflight.delete(code))
+ inflight.set(code,p);return p
+}
+function warm(){
+ clearTimeout(warmTimer)
+ warmTimer=setTimeout(async()=>{
+  if(warmRunning||!navigator.onLine||document.hidden)return
+  warmRunning=true
+  try{
+   while(!document.hidden){
+    const i=ids.indexOf(id),alt=side==='a'?'b':'a'
+    const ns=[...ids].sort((x,y)=>Math.abs(ids.indexOf(x)-i)-Math.abs(ids.indexOf(y)-i))
+    const rest=[id+alt,ids[i+1]+side,ids[i-1]+side,...ns.flatMap(n=>[n+side,n+alt])]
+    const todo=rest.filter(c=>/^\d\d[ab]$/.test(c)&&!assets.has(c)&&!inflight.has(c))
+    if(!todo.length)break
+    await Promise.all(todo.slice(0,2).map(load))
+   }
+  }catch{}finally{warmRunning=false}
+ },100)
+}
+function paintSound(){
+ $('#sound').ariaLabel=sound?'Mute sound':'Turn on sound'
+ $('#sound').setAttribute('aria-pressed',sound)
+ $('#sound').innerHTML='<svg viewBox="0 0 24 24"><path d="M3 9H7L12 5V19L7 15H3Z"/>'+(sound?'<path d="M15 8q4 4 0 8M18 5q7 7 0 14"/>':'<path d="m16 9 6 6m0-6-6 6"/>')+'</svg>'
+}
+function middle(label=''){
+ $('#middle').textContent=label;$('#middle').hidden=!label
+}
+function stamp(t){return Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')}
+function progress(){
+ const t=active.currentTime||0,d=active.duration||0,v=d?1000*t/d:0
+ $('#time').textContent=d?stamp(t)+' / '+stamp(d):''
+ $('#seek').value=v;$('#seek').style.setProperty('--p',v/10+'%')
+}
+async function play(v=active){
+ if(!v||v!==active||!v.src||document.hidden||paused||sheet.open)return
+ const token=generation
+ v.muted=!sound
+ try{await v.play()}catch{
+  if(token!==generation||sheet.open||paused||document.hidden)return
+  v.muted=true
+  try{await v.play();sound=false;paintSound()}catch{if(v===active&&token===generation)middle('Play')}
+ }
+ if(token===generation&&!v.paused)middle()
+}
+function select(n,s=side){
+ if(!ids.includes(n))return
+ const token=++generation
+ id=n;side=s;paused=false
+ const i=ids.indexOf(n)
+ active=vids[i]
+ for(const v of vids){
+  v.pause();v.muted=true
+  if(Math.abs(vids.indexOf(v)-i)>1&&v.src){v.removeAttribute('src');v.load()}
+ }
+ history.replaceState(null,'',url(n))
+ $('#number').textContent=n;$('#name').textContent=titles[n]
+ $$('nav a').forEach(a=>a.setAttribute('aria-current',a.textContent===id))
+ $$('[data-side]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.side===side))
+ paintSound();paint()
+ const code=n+s,v=active
+ if(v.src&&v.dataset.code!==code){v.removeAttribute('src');v.load()}
+ progress();middle()
+ const indicator=setTimeout(()=>{if(token===generation&&v.paused&&!paused&&!sheet.open)middle('Loading…')},170)
+ function attach(u){
+  if(token!==generation)return
+  if(v.src!==u){v.dataset.code=code;v.src=u}else v.currentTime=0
+  play(v);warm()
+ }
+ if(assets.has(code))attach(assets.get(code))
+ else load(code).then(attach).catch(()=>{if(token===generation){clearTimeout(indicator);middle('Retry video')}})
+}
+function jump(n){
+ if(!ids.includes(n))return
+ feed.scrollTop=ids.indexOf(n)*feed.clientHeight
+ select(n)
+}
+function toggle(){
+ if($('#middle').textContent==='Retry video'){select(id);return}
+ if(!active.src)return
+ if(active.paused){paused=false;play()}else{paused=true;active.pause();middle('Play')}
+}
+function initFeed(){
+ ids.forEach(n=>{
+  const a=document.createElement('a');a.textContent=n;a.href=url(n)
+  a.onclick=e=>{e.preventDefault();jump(n)};a.ariaLabel='Reel '+n+', '+titles[n];$('nav').append(a)
+  const page=document.createElement('article'),v=document.createElement('video')
+  v.playsInline=true;v.loop=true;v.muted=true;v.defaultMuted=true;v.preload='auto';v.setAttribute('webkit-playsinline','')
+  v.setAttribute('aria-label',n+' '+titles[n])
+  v.addEventListener('playing',()=>{if(active!==v||sheet.open||document.hidden||paused){v.pause();return}middle()})
+  v.addEventListener('error',()=>{if(v===active&&v.hasAttribute('src'))middle('Retry video')})
+  v.ontimeupdate=v.onloadedmetadata=()=>{if(v===active)progress()}
+  page.append(v);feed.append(page);vids.push(v)
+ })
+ $('#app').hidden=false;$('#gate').hidden=true
+ jump(id)
+ feed.onscroll=()=>{
+  if(sheet.open||!feed.clientHeight)return
+  const n=ids[Math.round(feed.scrollTop/feed.clientHeight)]
+  if(n&&n!==id)select(n)
+ }
+ let touch=null,guard
+ feed.addEventListener('touchstart',e=>{
+  clearTimeout(guard)
+  const t=e.touches[0]
+  touch=e.touches.length===1?{x:t.clientX,y:t.clientY,n:id,time:performance.now()}:null
+ },{passive:true})
+ feed.addEventListener('touchend',e=>{
+  if(!touch||e.touches.length)return
+  const t=e.changedTouches[0],origin=touch,dy=origin.y-t.clientY
+  touch=null
+  if(Math.abs(dy)<55||Math.abs(dy)<Math.abs(origin.x-t.clientX)||performance.now()-origin.time>720)return
+  const index=ids.indexOf(origin.n),target=ids[index+Math.sign(dy)]
+  if(target)guard=setTimeout(()=>{
+   if(!sheet.open&&id===origin.n)jump(target)
+  },280)
+ },{passive:true})
+ feed.onclick=toggle
+ $('#middle').onclick=toggle
+ $('#sound').onclick=()=>{sound=!sound;paintSound();active.muted=!sound;if(!paused)play()}
+ $('#seek').oninput=e=>{if(active.duration){active.currentTime=active.duration*e.target.value/1000;progress()}}
+ $$('[data-side]').forEach(b=>b.onclick=()=>select(id,b.dataset.side))
+ window.onhashchange=()=>{if(sheet.open)sheet.close();jump(getID())}
+ document.onkeydown=e=>{
+  if(sheet.open||e.target.tagName==='INPUT')return
+  if(['ArrowDown','ArrowUp'].includes(e.key)){e.preventDefault();jump(ids[ids.indexOf(id)+(e.key==='ArrowDown'?1:-1)])}
+  if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();select(id,e.key==='ArrowLeft'?'a':'b')}
+ }
+ document.onvisibilitychange=()=>{if(document.hidden){active.pause();persist()}else{play();warm();sync(false)}}
+ window.onpageshow=()=>{play();warm()}
+ window.ononline=()=>{warm();sync(false);if(!active.src)select(id)}
+}
+let answers={},dirty={},base={},snapshot={},busy=false,queued=false,conflict=null,timer,localOK=true,known=false
+const empty=()=>({pick:'',note:''})
+const pending=()=>Object.keys(dirty).length>0
+function persist(){
+ try{localStorage.setItem(prefix,JSON.stringify({...snapshot,answers,dirty,base}));localOK=true}catch{localOK=false}
+}
+function status(msg,ok=false){
+ for(const el of [$('#state'),$('#sheetState')]){el.textContent=msg;el.classList.toggle('ok',ok)}
+}
+function paint(){
+ const row=answers[id]||empty()
+ $('#count').textContent=ids.filter(k=>answers[k]?.pick).length+' of 7 picked'
+ $$('nav a').forEach(a=>a.classList.toggle('done',!!(answers[a.textContent]?.pick||answers[a.textContent]?.note)))
+ $$('[data-pick]').forEach(b=>b.setAttribute('aria-pressed',row.pick===b.textContent))
+ $('#picked').textContent=row.pick?'Your pick · '+row.pick:'Choose a cut'
+ $('#notes').classList.toggle('filled',!!(row.note||answers.all?.note))
+ if(sheet.open){
+  if(note.value!==(row.note||''))note.value=row.note||''
+  if(all.value!==(answers.all?.note||''))all.value=answers.all?.note||''
+ }
+}
+function edit(k,f,v){
+ const row=answers[k]||empty()
+ if(!dirty[k])base[k]=known?{...row}:null
+ answers[k]={...row,[f]:v}
+ dirty[k]=crypto.randomUUID()
+ persist();paint()
+ status(localOK?'Draft on device':'Save before closing')
+ clearTimeout(timer)
+ if(!conflict)timer=setTimeout(()=>sync(true),f==='pick'?400:1200)
+}
+async function read(){
  const r=await fetch(store+'?t='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(12000)})
  if(!r.ok)throw Error()
- const a=await r.json()
- if(a.v!==1||!a.records)throw Error()
- return a
-}
-async function importRecords(payload){
- for(const [k,v] of Object.entries(payload.records)){
-  if(![...ids,'all'].includes(k)||dirty[k])continue
-  const row=JSON.parse(decoder.decode(await decrypt(bytes(v),k)))
-  if(!dirty[k])answers[k]=row
+ const data=await r.json()
+ if(data.v!==1||!data.records||Array.isArray(data.records)||typeof data.records!=='object')throw Error()
+ const rows={}
+ for(const k of fields){
+  if(!Object.hasOwn(data.records,k))continue
+  const v=JSON.parse(decoder.decode(await unlock(bytes(data.records[k]),k)))
+  if(typeof v.note!=='string'||!['','A','B','Both','Neither'].includes(v.pick||''))throw Error()
+  rows[k]={...empty(),...v}
  }
- note.value=answers[id]?.note||''
- get('#all').value=answers.all?.note||''
- paint()
+ return {data,rows}
 }
-function persist(){
- try{localStorage.setItem(prefix,JSON.stringify({answers,dirty}));return true}catch{return false}
+function update(rows){
+ for(const k of fields){
+  if(dirty[k])continue
+  if(rows[k])answers[k]=rows[k]
+  else if(answers[k]?.note||answers[k]?.pick){dirty[k]=crypto.randomUUID();base[k]=null}
+ }
+ known=true;persist();paint()
 }
-function save(pick,k=id){
- const data={pick,note:k==='all'?get('#all').value:note.value}
- answers[k]=data
- dirty[k]=crypto.randomUUID()
- paint()
- statusLine.textContent=persist()?'Draft saved here. Tap Save online to sync.':'Tap Save online before leaving.'
+function showConflict(k,remote){
+ conflict={k,remote}
+ $('#problem').textContent=(k==='all'?'Overall notes':'Reel '+k)+' changed on another device.'
+ $('#other').textContent='Online · '+[remote.pick,remote.note].filter(Boolean).join(' · ')+'\nHere · '+[answers[k]?.pick,answers[k]?.note].filter(Boolean).join(' · ')
+ $('#conflict').hidden=false
+ status('Resolve in Notes')
 }
-get('#all').oninput=()=>save('','all')
-get('#send').onclick=async()=>{
- const btn=get('#send')
- btn.disabled=true
- statusLine.textContent='Saving…'
+function resolveConflict(here){
+ const {k,remote}=conflict
+ if(here)base[k]=remote
+ else{answers[k]=remote;delete dirty[k];delete base[k]}
+ conflict=null;$('#conflict').hidden=true
+ paint();persist();sync(true)
+}
+$('#useOnline').onclick=()=>resolveConflict(false)
+$('#useHere').onclick=()=>resolveConflict(true)
+async function sync(write){
+ if(conflict){status('Resolve in Notes');return}
+ if(busy){queued=queued||write;return}
+ busy=true
+ $('#save').disabled=true
+ status(write?'Saving…':'Checking notes…')
  try{
-  const a=await remote(),pending={...dirty}
-  if(Object.keys(pending).length){
-   for(const k of Object.keys(pending))a.records[k]=await encode(answers[k],k)
-   let r=await fetch(store,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(a),signal:AbortSignal.timeout(15000)})
-   if(!r.ok)throw Error()
-   const saved=await remote()
-   for(const [k,v] of Object.entries(pending)){
-    if(saved.records[k]!==a.records[k])throw Error()
-    if(dirty[k]===v)delete dirty[k]
+  const {data,rows}=await read()
+  update(rows)
+  if(write&&pending()){
+   const changes={},versions={...dirty},sending={}
+   for(const k of Object.keys(versions)){
+    if(!fields.includes(k))continue
+    const local=answers[k],old=base[k],online=rows[k]||empty(),next={...local,...online}
+    for(const f of ['pick','note']){
+     if(local[f]===online[f]||old&&old[f]===local[f])continue
+     if(old?old[f]!==online[f]:!!online[f]){showConflict(k,online);return}
+     next[f]=local[f]
+    }
+    sending[k]=next
+    changes[k]=await lock(next,k)
    }
-   await importRecords(saved)
-  }else await importRecords(a)
-  persist()
-  statusLine.textContent=Object.keys(dirty).length?'Changes pending. Save again.':'Saved online'
- }catch{statusLine.textContent='Couldn’t sync. Keep this tab open and try again.'}
- finally{btn.disabled=false}
+   const latest=await read()
+   if(Object.keys(changes).some(k=>latest.data.records[k]!==data.records[k])){queued=true;return}
+   Object.assign(latest.data.records,changes)
+   const r=await fetch(store,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(latest.data),signal:AbortSignal.timeout(15000)})
+   if(!r.ok)throw Error()
+   const verified=await read()
+   for(const [k,value] of Object.entries(changes)){
+    if(verified.data.records[k]!==value)throw Error()
+    if(versions[k]===dirty[k]){delete dirty[k];delete base[k]}
+    else{base[k]=sending[k];queued=true}
+   }
+   update(verified.rows)
+  }
+  status(pending()?(localOK?'Draft · Save online':'Save online'):(Object.keys(answers).length?'Saved online':'Ready to save'),!pending())
+ }catch{status(pending()?(localOK?'Draft · Retry save':'Retry save'):'Offline · Retry')}
+ finally{
+  busy=false;$('#save').disabled=false
+  if(queued){queued=false;sync(true)}
+ }
 }
-get('#copy').onclick=async()=>{
- const result=[...ids,'all'].map(k=>[k==='all'?'Overall':k+' · '+pairs[k][0],answers[k]?.pick,answers[k]?.note].filter(Boolean).join(' — ')).join('\n')
- try{await navigator.clipboard.writeText(result);statusLine.textContent='Feedback copied'}catch{prompt('Copy your feedback',result)}
+function openNotes(){
+ active.pause()
+ $('#cut').textContent=id+' · '+(side==='a'?'A · Gemini 4 Neon High':'B · GPT-6.3 Astra')
+ $('#sheetTitle').textContent=titles[id]
+ $('#noteLabel').textContent='Notes for '+id
+ sheet.showModal();paint()
 }
-function url(n){return '#k='+access+'&reel='+n}
-async function players(n){
- controller?.abort()
- controller=new AbortController()
- const signal=controller.signal
- videos.forEach(v=>{v.removeAttribute('src');v.load();v.closest('figure').querySelector('a').removeAttribute('href')})
- urls.forEach(u=>URL.revokeObjectURL(u));urls=[]
- get('#sync').disabled=true
- get('#loading').textContent='Loading both cuts…'
- try{
-  await Promise.all(videos.map(async(v,i)=>{
-   const link=v.closest('figure').querySelector('a')
-   const original='Open '+(i?'B':'A')+' ↗'
-   link.textContent='Loading…'
-   let data=await file(n+(i?'b':'a')+'.bin',signal,pc=>{if(!signal.aborted)link.textContent=pc+'%'})
-   if(signal.aborted)return
-   const u=URL.createObjectURL(new Blob([data],{type:'video/mp4'}))
-   urls.push(u);v.src=u+'#t=0.04'
-   link.textContent=original;link.href=u
-  }))
-  if(!signal.aborted){get('#loading').textContent='';get('#sync').disabled=false}
- }catch{if(!signal.aborted){controller.abort();get('#loading').innerHTML='<button>Retry loading videos</button>';get('#loading button').onclick=()=>players(n)}}
+$('#notes').onclick=openNotes
+$('#close').onclick=()=>sheet.close()
+sheet.onclose=()=>{feed.scrollTop=ids.indexOf(id)*feed.clientHeight;play()}
+note.oninput=()=>edit(id,'note',note.value)
+all.oninput=()=>edit('all','note',all.value)
+$$('[data-pick]').forEach(b=>b.onclick=()=>edit(id,'pick',answers[id]?.pick===b.textContent?'':b.textContent))
+$('#save').onclick=$('#state').onclick=()=>{if(conflict&&!sheet.open){openNotes();return}clearTimeout(timer);sync(true)}
+$('#copy').onclick=async()=>{
+ const t=fields.map(k=>[k==='all'?'Overall':k+' · '+titles[k],answers[k]?.pick,answers[k]?.note].filter(Boolean).join(' — ')).join('\n')
+ try{await navigator.clipboard.writeText(t);$('#copy').textContent='Copied';setTimeout(()=>$('#copy').textContent='Copy feedback',1800)}catch{prompt('Copy feedback',t)}
 }
-buttons.forEach(btn=>btn.onclick=()=>save(answers[id]?.pick===btn.textContent?'':btn.textContent))
-note.oninput=()=>save(answers[id]?.pick||'')
-function audioSide(index){
- side=index
- videos.forEach((v,i)=>v.muted=i!==side)
- get('#sound').textContent='Sound · '+(side?'B':'A')
-}
-function stop(){
- linked=false
- videos.forEach(v=>v.pause())
- get('#sync').textContent='Play together'
-}
-videos.forEach((v,i)=>{
- v.onplay=()=>{if(!linked){videos[1-i].pause();audioSide(i)}}
- v.onended=()=>{if(videos.every(other=>other.ended))stop()}
- v.onpause=()=>{if(linked&&!v.ended&&v.duration-v.currentTime>.12)stop()}
-})
-get('#sync').onclick=()=>{
- if(linked){stop();return}
- linked=true
- get('#sync').textContent='Pause both'
- audioSide(side)
- videos.forEach(v=>{v.currentTime=0;v.play().catch(stop)})
-}
-get('#sound').onclick=()=>audioSide(1-side)
-function show(){
- stop()
- const n=new URLSearchParams(location.hash.slice(1)).get('reel');id=ids.includes(n)?n:'04'
- let pos=ids.indexOf(id)
- get('#number').textContent='BOTTOMLESS BRUNCH  /  '+id
- get('h1').textContent=pairs[id][0]
- players(id)
- audioSide(0)
- note.value=answers[id]?.note||''
- if(Object.keys(dirty).length)statusLine.textContent='Draft saved here. Tap Save online to sync.'
- get('#prev').disabled=!pos
- get('#next').disabled=pos===ids.length-1
- get('#prev').onclick=()=>location.hash=url(ids[pos-1])
- get('#next').onclick=()=>location.hash=url(ids[pos+1])
- paint()
- window.scrollTo(0,0)
-}
-
 async function start(){
  try{
   key=await crypto.subtle.importKey('raw',bytes(access),'AES-GCM',false,['encrypt','decrypt'])
-  store=decoder.decode(await file('feedback.bin'))
- }catch{get('#gate').textContent='Open the full review link from Apple Notes to load these reels.';return}
- try{const state=JSON.parse(localStorage.getItem(prefix));if(state){answers=state.answers;dirty=state.dirty}}catch{}
- get('#all').value=answers.all?.note||''
- if(get('#all').value)get('details').open=true
- document.querySelectorAll('nav a').forEach(a=>a.href=url(a.textContent))
- get('#gate').hidden=true;get('main').hidden=false
- show();window.onhashchange=show
- try{await importRecords(await remote());persist()}catch{statusLine.textContent='Couldn’t load online notes. Tap Save online to reconnect.'}
+  store=decoder.decode(await encrypted('feedback.bin'))
+  if(!store.startsWith('https://textdb.dev/api/data/'))throw Error()
+ }catch{$('#gate').textContent='Open the complete review link in Apple Notes. If you’re offline, reconnect and try again.';return}
+ try{snapshot=JSON.parse(localStorage.getItem(prefix))||{};answers=snapshot.answers||{};dirty=snapshot.dirty||{};base=snapshot.base||{}}catch{}
+ initFeed();sync(false)
 }
 start()
-</script></html>
+</script></body></html>
